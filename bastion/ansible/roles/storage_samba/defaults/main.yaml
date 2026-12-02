@@ -10,6 +10,7 @@ storage_samba_user: ""
 storage_samba_password: ""
 storage_samba_users: null
 storage_samba_shares: null
+storage_samba_smb2_max_credits: null
 storage_samba_passwords: {}
 storage_samba_force_user: "{{ storage_samba_user }}"
 storage_samba_update_password: false

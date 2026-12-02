@@ -1,4 +1,7 @@
 [global]
+{% if storage_samba_smb2_max_credits is defined and storage_samba_smb2_max_credits is not none %}
+   smb2 max credits = {{ storage_samba_smb2_max_credits }}
+{% endif %}
    workgroup = {{ storage_samba_workgroup }}
    server role = standalone server
    security = user

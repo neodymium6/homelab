@@ -109,6 +109,7 @@
     - role: storage_samba
       tags: [storage-samba]
       vars:
+        storage_samba_smb2_max_credits: "{{ (((storage | default({})).samba | default({})).smb2_max_credits_by_host | default({})).get(inventory_hostname) }}"
         storage_samba_users: "{{ ((storage | default({})).samba | default({})).users | default(none) }}"
         storage_samba_shares: "{{ ((storage | default({})).samba | default({})).shares | default(none) }}"
         storage_samba_passwords: "{{ ((secrets | default({})).storage | default({})).samba_passwords | default({}) }}"

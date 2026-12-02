@@ -4,6 +4,10 @@ Declare `storage.samba.users` and `storage.samba.shares` as mappings, with
 passwords in the ignored `secrets.storage.samba_passwords` mapping. See the
 root example. One storage VM and one ext4 data disk remain the storage model.
 
+Set an optional per-host SMB2 credit limit in
+`storage.samba.smb2_max_credits_by_host`, keyed by inventory hostname. Use a
+positive YAML integer. Hosts without an entry retain the Samba default.
+
 Users default to non-login Unix accounts; `unix_account: existing` requires an
 existing account. Existing Unix attributes and Samba passwords are preserved.
 A password is required for a new Samba account, or when explicitly setting

@@ -1,4 +1,9 @@
 ---
+- name: Validate the optional SMB2 credit limit
+  ansible.builtin.assert:
+    that:
+      - storage_samba_smb2_max_credits is none or (storage_samba_smb2_max_credits is integer and storage_samba_smb2_max_credits > 0)
+
 - name: Require both mappings when using multi-share configuration
   ansible.builtin.assert:
     that:
